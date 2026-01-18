@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modern Web Project</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-body: #f0f2f5;
+            --bg-card: #ffffff;
+            --text-main: #2d3436;
+            --text-secondary: #636e72;
+            --primary: #0984e3;
+            --primary-hover: #74b9ff;
+            --danger: #d63031;
+            --success: #00b894;
+            --border: #dfe6e9;
+            --shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            --nav-bg: rgba(255, 255, 255, 0.95);
+        }
+
+        [data-theme="dark"] {
+            --bg-body: #121212;
+            --bg-card: #1e1e1e;
+            --text-main: #e1e1e1;
+            --text-secondary: #b3b3b3;
+            --primary: #3d8bfd;
+            --primary-hover: #0d6efd;
+            --border: #333333;
+            --shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+            --nav-bg: rgba(30, 30, 30, 0.95);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+            transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+        }
+
+        body {
+            background-color: var(--bg-body);
+            color: var(--text-main);
+            padding-top: 80px;
+        }
+
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: 1rem 5%;
+            background: var(--nav-bg);
+            backdrop-filter: blur(10px);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            z-index: 1000;
+        }
+
+        .logo { font-size: 1.5rem; font-weight: 600; color: var(--primary); }
+
+        .theme-switch-wrapper {
+            display: flex;
+            align-items: center;
+        }
+        
+        .theme-switch {
+            display: inline-block;
+            height: 26px;
+            position: relative;
+            width: 50px;
+        }
+
+        .theme-switch input { display: none; }
+
+        .slider {
+            background-color: #ccc;
+            bottom: 0;
+            cursor: pointer;
+            left: 0;
+            position: absolute;
+            right: 0;
+            top: 0;
+            transition: .4s;
+            border-radius: 34px;
+        }
+
+        .slider:before {
+            background-color: white;
+            bottom: 4px;
+            content: "";
+            height: 18px;
+            left: 4px;
+            position: absolute;
+            transition: .4s;
+            width: 18px;
+            border-radius: 50%;
+        }
+
+        input:checked + .slider { background-color: var(--primary); }
+        input:checked + .slider:before { transform: translateX(24px); }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 30px;
+            align-items: start;
+        }
+
+        .card {
+            background: var(--bg-card);
+            border-radius: 16px;
+            padding: 2rem;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border);
+        }
+
+        h2 { margin-bottom: 1.5rem; font-weight: 600; color: var(--text-main); }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .form-group { margin-bottom: 15px; }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            background: var(--bg-body);
+            color: var(--text-main);
+            font-size: 0.95rem;
+            outline: none;
+        }
+
+        input:focus, select:focus, textarea:focus { border-color: var(--primary); }
+
+        .btn {
+            background: var(--primary);
+            color: white;
+            padding: 12px 24px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            cursor: pointer;
+            width: 100%;
+            margin-top: 10px;
+        }
+
+        .btn:hover { background: var(--primary-hover); }
+
+        .error-txt {
+            color: var(--danger);
+            font-size: 0.8rem;
+            margin-top: 5px;
+            display: none;
+        }
+
+        .input-group {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .todo-item {
+            background: var(--bg-body);
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-left: 4px solid var(--primary);
+            animation: slideIn 0.3s ease-out;
+        }
+
+        .todo-text { flex-grow: 1; margin-right: 10px; }
+
+        .delete-btn {
+            background: transparent;
+            color: var(--danger);
+            border: 1px solid var(--danger);
+            padding: 5px 10px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 0.8rem;
+            transition: 0.2s;
+        }
+
+        .delete-btn:hover { background: var(--danger); color: white; }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @media (max-width: 900px) {
+            .container { grid-template-columns: 1fr; }
+        }
+
+        @media (max-width: 600px) {
+            .form-grid { grid-template-columns: 1fr; }
+            nav { padding: 1rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo">Form_</div>
+        <div class="theme-switch-wrapper">
+            <span style="margin-right: 10px; font-size: 0.9rem;">Mode</span>
+            <label class="theme-switch" for="checkbox">
+                <input type="checkbox" id="checkbox" />
+                <div class="slider"></div>
+            </label>
+        </div>
+    </nav>
+
+    <div class="container">
+        
+        <div class="card">
+            <h2>Personal Registration</h2>
+            <form id="detailsForm" novalidate>
+                <div class="form-grid">
+                    
+                    <div class="form-group">
+                        <label>Full Name</label>
+                        <input type="text" id="name">
+                        <div class="error-txt" id="err-name">Name is required</div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Email Address</label>
+                        <input type="email" id="email">
+                        <div class="error-txt" id="err-email">Valid email is required</div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Phone Number</label>
+                        <input type="tel" id="phone">
+                        <div class="error-txt" id="err-phone">Enter a valid 10-digit number</div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Date of Birth</label>
+                        <input type="date" id="dob">
+                        <div class="error-txt" id="err-dob">Date of Birth is required</div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Gender</label>
+                        <select id="gender">
+                            <option value="">Select...</option>
+                            <option value="male">Male</option>
+                            <option value="female">Female</option>
+                            <option value="other">Other</option>
+                        </select>
+                        <div class="error-txt" id="err-gender">Please select a gender</div>
+                    </div>
+                    </div>
+                <button type="submit" class="btn">Register Details</button>
+            </form>
+        </div>
+
+        <div class="card">
+            <h2>Task Dashboard</h2>
+            <div class="input-group">
+                <input type="text" id="taskInput">
+                <button class="btn" id="addTaskBtn" style="width: auto;">Add</button>
+            </div>
+            <div id="todoList">
+                </div>
+        </div>
+
+    </div>
+
+    <script>
+        const toggleSwitch = document.querySelector('.theme-switch input[type="checkbox"]');
+        const currentTheme = localStorage.getItem('theme');
+
+        if (currentTheme) {
+            document.documentElement.setAttribute('data-theme', currentTheme);
+            if (currentTheme === 'dark') {
+                toggleSwitch.checked = true;
+            }
+        }
+
+        function switchTheme(e) {
+            if (e.target.checked) {
+                document.documentElement.setAttribute('data-theme', 'dark');
+                localStorage.setItem('theme', 'dark');
+            } else {
+                document.documentElement.setAttribute('data-theme', 'light');
+                localStorage.setItem('theme', 'light');
+            }
+        }
+        toggleSwitch.addEventListener('change', switchTheme);
+
+        document.getElementById('detailsForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            let isValid = true;
+            const validateField = (id, condition) => {
+                const el = document.getElementById(id);
+                const err = document.getElementById('err-' + id);
+                if (!condition) {
+                    el.style.borderColor = 'var(--danger)';
+                    err.style.display = 'block';
+                    return false;
+                } else {
+                    el.style.borderColor = 'var(--border)';
+                    err.style.display = 'none';
+                    return true;
+                }
+            };
+
+            const name = document.getElementById('name').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const phone = document.getElementById('phone').value.trim();
+            const dob = document.getElementById('dob').value;
+            const gender = document.getElementById('gender').value;
+
+            isValid &= validateField('name', name.length > 0);
+            isValid &= validateField('email', /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email));
+            isValid &= validateField('phone', /^\d{10}$/.test(phone));
+            isValid &= validateField('dob', dob !== "");
+            isValid &= validateField('gender', gender !== "");
+            
+            if (isValid) {
+                alert(`Registration Successful for ${name}!`);
+                document.getElementById('detailsForm').reset();
+            }
+        });
+
+        const taskInput = document.getElementById('taskInput');
+        const addBtn = document.getElementById('addTaskBtn');
+        const list = document.getElementById('todoList');
+
+        function createTask() {
+            const text = taskInput.value.trim();
+            if(!text) return;
+
+            const item = document.createElement('div');
+            item.className = 'todo-item';
+            
+            item.innerHTML = `
+                <span class="todo-text">${text}</span>
+                <button class="delete-btn" onclick="this.parentElement.remove()">Remove</button>
+            `;
+            
+            list.appendChild(item);
+            taskInput.value = '';
+        }
+
+        addBtn.addEventListener('click', createTask);
+        taskInput.addEventListener('keypress', (e) => {
+            if(e.key === 'Enter') createTask();
+        });
+    </script>
+</body>
+</html>
